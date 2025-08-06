@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather APP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+        integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous" />
+  <link rel="stylesheet" href="src/styles.css" />
+  <script src="https://kit.fontawesome.com/16842fe55e.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+<div class="container app-wrapper">
+  <div class="row no-gutters">
+    <div class="col-2 col-md-3 m-0 p-0 mt-1 app-clock"></div>
+
+    <div class="col-8 col-md-6 m-0 p-0">
+      <div class="app-search-bar">
+        <form id="app-search-form">
+          <input autocomplete="off" type="search" placeholder="  Search a city" onfocus="this.value=''"
+                 name="search" autofocus id="app-search-input" />
+          <button type="submit">
+            <i class="fa fa-search" id="app-search-icon"></i>
+          </button>
+        </form>
+      </div>
+
+      <button id="app-geolocation-btn">
+        Use Geolocation
+        <i class="fa-solid fa-location-crosshairs"></i>
+      </button>
+
+      <div id="app-location-manual" style="margin-top: 15px;">
+        <label for="app-province-select"><strong>Select Your Province Center:</strong></label>
+        <select id="app-province-select">
+          <option value="Tehran">Tehran</option>
+          <option value="Tabriz">Tabriz</option>
+          <option value="Isfahan">Isfahan</option>
+          <option value="Shiraz">Shiraz</option>
+          <option value="Mashhad">Mashhad</option>
+          <option value="Ahvaz">Ahvaz</option>
+          <option value="Kermanshah">Kermanshah</option>
+          <option value="Rasht">Rasht</option>
+          <option value="Arak">Arak</option>
+          <option value="Bandar Abbas">Bandar Abbas</option>
+          <option value="Sanandaj">Sanandaj</option>
+          <option value="Zanjan">Zanjan</option>
+          <option value="Qazvin">Qazvin</option>
+          <option value="Karaj">Karaj</option>
+          <option value="Semnan">Semnan</option>
+          <option value="Sari">Sari</option>
+          <option value="Gorgan">Gorgan</option>
+          <option value="Birjand">Birjand</option>
+          <option value="Yazd">Yazd</option>
+          <option value="Qom">Qom</option>
+          <option value="Hamedan">Hamedan</option>
+          <option value="Kerman">Kerman</option>
+          <option value="Ilam">Ilam</option>
+          <option value="Khorramabad">Khorramabad</option>
+          <option value="Bojnord">Bojnord</option>
+          <option value="Zahedan">Zahedan</option>
+          <option value="Urmia">Urmia</option>
+          <option value="Mahabad">Mahabad</option>
+          <option value="Bushehr">Bushehr</option>
+          <option value="Yasuj">Yasuj</option>
+          <option value="Shahr-e Kord">Shahr-e Kord</option>
+        </select>
+        <button id="app-province-submit">Get Weather</button>
+      </div>
+    </div>
+
+    <div class="col-2 col-md-3 m-0 p-0 mt-1 app-date" id="app-date-display"></div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-12 col-md-4">
+      <div id="app-location-container">
+        <span class="app-location-name text-center text-md-right">loading</span>
+        <span id="app-country"></span>
+      </div>
+      <div class="app-temp-display text-center text-md-right">
+        <span id="app-temp"></span>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="app-weather-main">loading</div>
+      <img src="images/big/01n.svg" class="app-weather-image" />
+    </div>
+
+    <div class="col-12 col-md-4 app-other-info text-center text-md-left mr-0">
+      <ul>
+        <li>
+          <span class="app-feels-label"><strong>Feels like:</strong></span>
+          <span id="app-feels-value">00</span>
+          <span id="app-temp-unit">°C</span>
+        </li>
+        <li>
+          <div class="app-humidity"><strong>Humidity :</strong></div>
+        </li>
+        <li>
+          <div class="app-wind"><strong>Wind:</strong></div>
+        </li>
+        <li>
+          <div class="app-update-time text-center text-md-left">
+            <strong>last updated:</strong> <span id="app-updated"></span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row no-gutters app-forecast">
+    <h2>loading . . .</h2>
+  </div>
+  <div id="app-hourly-today" class="app-hourly-weather"></div>
+
+  <div class="text-center">
+    <button id="app-toggle-tomorrow" class="btn btn-secondary">Show Tomorrow's Hourly Forecast</button>
+  </div>
+
+  <div id="app-hourly-tomorrow" class="app-hourly-weather" style="display: none;"></div>
+</div>
+
+<script src="src/script.js"></script>
+</body>
+
+</html>
